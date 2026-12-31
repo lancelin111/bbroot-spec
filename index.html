@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SPEC — Technical Specifications & Architecture RFCs</title>
+<meta name="description" content="SPEC — Concise engineering standards, protocol contracts, and architectural RFCs." />
+<style>
+  :root {
+    --bg: #08090d;
+    --surface: #10131b;
+    --border: rgba(255, 255, 255, 0.085);
+    --border-hi: rgba(99, 146, 255, 0.45);
+    --text: #f1f4f9;
+    --muted: #8b95aa;
+    --accent: #6392ff;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  body { background-image: radial-gradient(ellipse at 50% -10%, rgba(99, 146, 255, 0.14), transparent 55%); }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 28px 24px 64px; min-height: 100vh; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+  .brand { font-family: var(--mono); font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 10px; letter-spacing: 0.08em; }
+  .badge-sq { width: 24px; height: 24px; border: 1.5px solid var(--accent); border-radius: 6px; display: grid; place-items: center; color: var(--accent); font-size: 12px; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: var(--muted); font-family: var(--mono); font-size: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid transparent; transition: 0.2s; }
+  nav a:hover { color: var(--text); border-color: var(--border); }
+  nav a.active { color: var(--accent); border-color: var(--border-hi); background: rgba(99, 146, 255, 0.1); }
+
+  .hero { padding: 68px 0 40px; }
+  .tag { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 16px; display: block; }
+  h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.08; letter-spacing: -0.035em; max-width: 720px; margin-bottom: 18px; }
+  .lead { color: var(--muted); font-size: 17px; line-height: 1.65; max-width: 600px; margin-bottom: 28px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 19px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid var(--border); transition: 0.2s; }
+  .btn-primary { background: var(--accent); color: #050a14; border-color: transparent; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-ghost { background: var(--surface); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--border-hi); color: var(--accent); }
+
+  .rfc-list { display: grid; gap: 12px; margin-top: 12px; }
+  .rfc {
+    display: grid; grid-template-columns: 110px 1fr 90px; gap: 16px; align-items: center;
+    padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  @media (max-width: 680px) { .rfc { grid-template-columns: 1fr; gap: 8px; } }
+  .rfc:hover { border-color: var(--border-hi); transform: translateX(2px); }
+  .rfc-id { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  .rfc-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+  .rfc-sub { font-size: 13px; color: var(--muted); }
+  .status { font-family: var(--mono); font-size: 11px; text-align: center; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); color: #a7c2ff; background: rgba(99,146,255,0.08); width: fit-content; }
+
+  .codebox {
+    margin-top: 22px; background: #0c0f16; border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
+    font-family: var(--mono); font-size: 12.5px; line-height: 1.7; color: #c7d2e8; overflow-x: auto;
+  }
+  .cm { color: #616d85; }
+  .kw { color: var(--accent); }
+  footer { margin-top: auto; padding-top: 44px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .toast { position: fixed; bottom: 24px; right: 24px; background: #121725; border: 1px solid var(--border-hi); color: var(--text); padding: 10px 16px; border-radius: 10px; font-family: var(--mono); font-size: 12px; opacity: 0; transition: 0.25s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="badge-sq">S</div> SPEC.BBROOT.COM</div>
+    <nav>
+      <a href="https://hive.bbroot.com">hive</a>
+      <a href="https://eval.bbroot.com">eval</a>
+      <a class="active" href="https://spec.bbroot.com">spec</a>
+      <a href="https://deck.bbroot.com">deck</a>
+      <a href="https://peer.bbroot.com">peer</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="tag">SPECIFICATION REGISTRY · V1.0</span>
+      <h1>Clear contracts before code.</h1>
+      <p class="lead">
+        SPEC hosts concise engineering blueprints, API schemas, and AI-native design standards — writing unambiguous intent once so humans and agents build in lockstep.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:hi@spec.bbroot.com">Contact hi@spec.bbroot.com</a>
+        <button class="btn btn-ghost" id="copyMail">Copy Email</button>
+      </div>
+    </section>
+
+    <section class="rfc-list">
+      <div class="rfc">
+        <div class="rfc-id">RFC-0001</div>
+        <div><div class="rfc-title">Agent Execution Contract</div><div class="rfc-sub">Input schemas, deterministic boundaries, and tool-call invariants.</div></div>
+        <div class="status">DRAFT</div>
+      </div>
+      <div class="rfc">
+        <div class="rfc-id">RFC-0002</div>
+        <div><div class="rfc-title">Edge-First Zero-Cost Stack</div><div class="rfc-sub">DNS isolation, Cloudflare Pages delivery, and automated email routing.</div></div>
+        <div class="status">ACTIVE</div>
+      </div>
+      <div class="rfc">
+        <div class="rfc-id">RFC-0003</div>
+        <div><div class="rfc-title">Evaluation &amp; Acceptance Criteria</div><div class="rfc-sub">Structured verification benchmarks paired with eval.bbroot.com.</div></div>
+        <div class="status">ACTIVE</div>
+      </div>
+    </section>
+
+    <div class="codebox">
+<span class="cm"># Spec-driven workflow invariant</span>
+<span class="kw">spec:</span>    define contract &amp; constraints  <span class="cm">→ spec.bbroot.com</span>
+<span class="kw">hive:</span>    orchestrate parallel agents    <span class="cm">→ hive.bbroot.com</span>
+<span class="kw">eval:</span>    verify outputs deterministically <span class="cm">→ eval.bbroot.com</span>
+    </div>
+  </main>
+
+  <footer>
+    <span>SPEC · Architecture &amp; Standards</span>
+    <span>hi@spec.bbroot.com · Edge TLS Active</span>
+  </footer>
+</div>
+<div class="toast" id="toast">Copied hi@spec.bbroot.com</div>
+<script>
+  document.getElementById('copyMail').addEventListener('click', () => {
+    navigator.clipboard?.writeText('hi@spec.bbroot.com');
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 1800);
+  });
+</script>
+</body>
+</html>
